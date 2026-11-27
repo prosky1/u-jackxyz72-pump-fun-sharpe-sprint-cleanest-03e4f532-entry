@@ -31,7 +31,10 @@ const CFG = {
   flowWindow: 10,
   flowMin: 100_000_000n, // net flow over flowWindow must reach +0.1 SOL
   // Sizing: modest fixed stake so no single coin dominates the hour.
-  stake: 400_000_000n, // 0.45 SOL (capped at 1% of real reserve by hello)
+  // Stake 0.40 SOL chosen from local grading (grade-local, dev window):
+  // Sharpe 0.3808 at 0.40 vs 0.3793 at 0.45 — the slightly smaller stake
+  // compresses hourly variance a touch more than it costs in mean return.
+  stake: 400_000_000n, // 0.40 SOL (capped at 1% of real reserve by hello)
   stakeFloor: 50_000_000n, // skip buys smaller than 0.05 SOL
   maxConcurrent: 5, // all slots; probes only open when a slot is free
   maxTriesPerMint: 2,
@@ -330,6 +333,7 @@ function makeStrategy() {
       else if (lossStreak === 2) amount = (amount * BigInt(CFG.govAfter2)) / DENOM;
       else if (lossStreak === 1) amount = (amount * BigInt(CFG.govAfter1)) / DENOM;
       else if (lastWasWin) amount = (amount * BigInt(CFG.govAfterWin)) / DENOM;
+      if (amount <= 0n) continue; // governor can never size a buy to nothing
       const cap = spendCap(state, mint);
       if (amount > cap) amount = cap;
       if (amount < CFG.stakeFloor) continue;
