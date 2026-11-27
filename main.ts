@@ -31,7 +31,7 @@ const CFG = {
   flowWindow: 10,
   flowMin: 100_000_000n, // net flow over flowWindow must reach +0.1 SOL
   // Sizing: modest fixed stake so no single coin dominates the hour.
-  stake: 450_000_000n, // 0.45 SOL (capped at 1% of real reserve by hello)
+  stake: 400_000_000n, // 0.45 SOL (capped at 1% of real reserve by hello)
   stakeFloor: 50_000_000n, // skip buys smaller than 0.05 SOL
   maxConcurrent: 5, // all slots; probes only open when a slot is free
   maxTriesPerMint: 2,
